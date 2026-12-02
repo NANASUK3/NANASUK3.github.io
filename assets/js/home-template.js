@@ -210,7 +210,6 @@
   function initNavigation() {
     var nav = document.getElementById("site-nav");
     if (!nav) return;
-    var backToTop = document.querySelector("[data-back-to-top]");
 
     var sectionLinks = [];
     nav.querySelectorAll('.home-nav__links a[href^="#"]').forEach(function (link) {
@@ -300,8 +299,6 @@
       var viewportHeight = window.innerHeight || 0;
       updateActiveLink(scrollY, viewportHeight);
       nav.classList.toggle("is-floating", scrollY > 20);
-      if (backToTop)
-        backToTop.classList.toggle("is-visible", scrollY > viewportHeight * 0.8);
     }
 
     function scheduleScrollUpdate() {
@@ -312,15 +309,6 @@
     window.addEventListener("resize", scheduleScrollUpdate, { passive: true });
     window.addEventListener("hashchange", scheduleScrollUpdate);
     updateScrollState();
-
-    if (backToTop) {
-      backToTop.addEventListener("click", function () {
-        var reduced =
-          window.matchMedia &&
-          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
-      });
-    }
   }
 
   function init() {

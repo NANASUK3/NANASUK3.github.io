@@ -16,11 +16,11 @@ layout: compress
     />
     <link
       rel="stylesheet"
-      href="{{ site.baseurl }}/assets/css/home-template.css?v=20261126-2"
+      href="{{ site.baseurl }}/assets/css/home-template.css?v=20261203-1"
     />
     <link
       rel="stylesheet"
-      href="{{ site.baseurl }}/assets/css/companion.css?v=20261019-3"
+      href="{{ site.baseurl }}/assets/css/companion.css?v=20261203-1"
     />
     {% include head/custom.html %}
   </head>
@@ -28,19 +28,10 @@ layout: compress
   <body class="home-template" data-base-path="{{ site.baseurl }}">
     {% include browser-upgrade.html %} {{ content }}
 
-    <button
-      class="back-to-top home-back-to-top"
-      type="button"
-      data-back-to-top
-      aria-label="Back to top"
-    >
-      <span aria-hidden="true">↑</span>
-    </button>
-
     {% include companion-pet.html %}
 
     <script
-      src="{{ site.baseurl }}/assets/js/home-template.js?v=20261120-1"
+      src="{{ site.baseurl }}/assets/js/home-template.js?v=20261203-1"
       defer
     ></script>
     {% if page.url == '/' %}

@@ -7,12 +7,6 @@
   z-index: 24;
   width: var(--deepseek-companion-size);
   pointer-events: none;
-  transition: bottom 240ms ease;
-}
-
-/* The back-to-top button is immediately before the pet in the layout. */
-.back-to-top.is-visible + .deepseek-companion-pet {
-  bottom: max(4.9rem, calc(4.9rem + env(safe-area-inset-bottom)));
 }
 
 .deepseek-companion-pet__button,
@@ -548,17 +542,9 @@ html[data-theme] .deepseek-pet__message.is-visible {
     --deepseek-companion-size: clamp(60px, 20vw, 78px);
     right: max(0.55rem, env(safe-area-inset-right));
   }
-
-  .back-to-top.is-visible + .deepseek-companion-pet {
-    bottom: max(4.35rem, calc(4.35rem + env(safe-area-inset-bottom)));
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .deepseek-companion-pet {
-    transition: none;
-  }
-
   .deepseek-companion-pet__button,
   .deepseek-companion-pet__image {
     transition: none;

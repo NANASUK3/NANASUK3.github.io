@@ -312,19 +312,6 @@ blockquote {
   background: rgba(255, 255, 255, 0.05);
 }
 
-.back-to-top {
-  background: var(--dark-surface-raised);
-  border-color: var(--dark-border-strong);
-  color: var(--dark-text-muted);
-  box-shadow: var(--dark-shadow-md);
-}
-
-.back-to-top:hover {
-  border-color: rgba(130, 143, 255, 0.55);
-  color: var(--dark-text-strong);
-  background: var(--dark-surface-hover);
-}
-
 .screen-reader-shortcut:focus {
   background: var(--dark-surface-active);
   color: var(--dark-text-strong);

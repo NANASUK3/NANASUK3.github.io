@@ -880,7 +880,7 @@ html[data-theme="dark"] .home-template .theme-toggle [data-theme-icon="light"] {
   margin-top: 8px;
 }
 
-/* Footer and back-to-top */
+/* Footer */
 .home-template .home-footer {
   width: 100%;
   max-width: 720px;
@@ -905,24 +905,6 @@ html[data-theme="dark"] .home-template .theme-toggle [data-theme-icon="light"] {
 .home-template .home-footer__links a {
   color: var(--home-muted);
   text-decoration: none;
-}
-
-.home-template .home-back-to-top {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 23;
-  border-radius: 0;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.2s ease,
-    visibility 0.2s ease;
-}
-
-.home-template .home-back-to-top.is-visible {
-  opacity: 1;
-  visibility: visible;
 }
 
 /* Language visibility is repeated here so the new home layout remains
@@ -1079,11 +1061,6 @@ html[data-theme="dark"] .home-template .theme-toggle [data-theme-icon="light"] {
     grid-row: 1;
     width: auto;
   }
-
-  .home-template .home-back-to-top {
-    right: 14px;
-    bottom: calc(14px + env(safe-area-inset-bottom));
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1143,7 +1120,6 @@ html[data-theme="dark"] .home-template .theme-toggle [data-theme-icon="light"] {
 
 @media print {
   .home-template .home-nav,
-  .home-template .home-back-to-top,
   .home-template .home-nav__controls {
     display: none !important;
   }
