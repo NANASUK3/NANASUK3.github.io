@@ -539,8 +539,9 @@ html[data-theme] .deepseek-pet__message.is-visible {
 
 @media (max-width: 720px) {
   .deepseek-companion-pet {
-    --deepseek-companion-size: clamp(60px, 20vw, 78px);
-    right: max(0.55rem, env(safe-area-inset-right));
+    --deepseek-companion-size: clamp(50px, 14vw, 62px);
+    right: max(0.5rem, env(safe-area-inset-right));
+    bottom: max(0.6rem, env(safe-area-inset-bottom));
   }
 }
 

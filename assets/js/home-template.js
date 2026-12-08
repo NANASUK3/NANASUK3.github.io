@@ -311,11 +311,54 @@
     updateScrollState();
   }
 
+  function initCopyEmail() {
+    var links = document.querySelectorAll("[data-copy-email]");
+    if (!links.length) return;
+
+    var toast = null;
+    var hideTimer = null;
+
+    function showToast(message) {
+      if (!toast) {
+        toast = document.createElement("div");
+        toast.className = "home-toast";
+        toast.setAttribute("role", "status");
+        toast.setAttribute("aria-live", "polite");
+        document.body.appendChild(toast);
+      }
+      toast.textContent = message;
+      toast.classList.add("is-visible");
+      if (hideTimer) window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(function () {
+        toast.classList.remove("is-visible");
+      }, 2000);
+    }
+
+    links.forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        var email = link.getAttribute("data-copy-email");
+        if (!email || !navigator.clipboard || !navigator.clipboard.writeText) {
+          return;
+        }
+        event.preventDefault();
+        navigator.clipboard
+          .writeText(email)
+          .then(function () {
+            showToast("Copied email: " + email);
+          })
+          .catch(function () {
+            window.location.href = "mailto:" + email;
+          });
+      });
+    });
+  }
+
   function init() {
     state.publications = parseJSONScript("publication-data", []);
     state.authors = parseJSONScript("author-links-data", {});
     renderPublications();
     initNavigation();
+    initCopyEmail();
   }
 
   if (document.readyState === "loading") {

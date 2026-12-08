@@ -15,6 +15,7 @@ redirect_from:
         <div class="bio-main-top">
           <img src="{{ site.baseurl }}/images/avatar-256.webp" alt="Jingpeng Yang" class="profile-img" width="256" height="256" decoding="async">
           <div class="bio-intro">
+            <h1 class="bio-name">{{ site.author.name }}</h1>
             <p class="bio-text">
               {{ site.data.profile.intro }}
             </p>
@@ -26,15 +27,15 @@ redirect_from:
           </p>
           <div class="bio-links" aria-label="Contact links">
             {% if site.author.email %}
-            <a class="bio-link bio-link--email" href="mailto:{{ site.author.email }}" aria-label="Email">
+            <a class="bio-link bio-link--email" href="mailto:{{ site.author.email }}" data-copy-email="{{ site.author.email }}" aria-label="Email">
               <svg class="bio-link__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-              <span class="visually-hidden">Email</span>
+              <span class="bio-link__label">Email</span>
             </a>
             {% endif %}
             {% if site.author.github %}
-            <a class="bio-link bio-link--github" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener" aria-label="GitHub">
+            <a class="bio-link bio-link--github" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
               <svg class="bio-link__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.758-1.333-1.758-1.089-.745.084-.729.084-.729 1.205.084 1.838 1.237 1.838 1.237 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.21 0 1.595-.015 2.88-.015 3.27 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12Z"/></svg>
-              <span class="visually-hidden">GitHub</span>
+              <span class="bio-link__label">GitHub</span>
             </a>
             {% endif %}
           </div>
@@ -46,11 +47,14 @@ redirect_from:
   <section id="News" class="home-section">
     <span id="news" class="home-anchor-alias" aria-hidden="true"></span>
     <h2><strong>News</strong></h2>
-    <div class="news-container">
+    <div class="news-container news-timeline">
       {% for item in site.data.profile.news %}
-      <div class="news-item">
-        <div class="news-date">{{ item.date }}</div>
-        <div class="news-content">{{ item.text }}</div>
+      <div class="news-item{% if forloop.first %} is-latest{% endif %}">
+        <div class="news-timeline__marker" aria-hidden="true"></div>
+        <div class="news-item__body">
+          <div class="news-date">{{ item.date }}</div>
+          <div class="news-content">{{ item.text }}</div>
+        </div>
       </div>
       {% endfor %}
     </div>
