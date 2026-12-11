@@ -52,7 +52,7 @@ redirect_from:
       <div class="news-item{% if forloop.first %} is-latest{% endif %}">
         <div class="news-timeline__marker" aria-hidden="true"></div>
         <div class="news-item__body">
-          <div class="news-date">{{ item.date }}</div>
+          <div class="news-date">{{ item.date }}{% if forloop.first %}<span class="news-new">NEW</span>{% endif %}</div>
           <div class="news-content">{{ item.text }}</div>
         </div>
       </div>

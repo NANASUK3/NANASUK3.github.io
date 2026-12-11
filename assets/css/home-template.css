@@ -13,7 +13,7 @@ body.home-template {
   --home-subtle: #999999;
   --home-border: #dedede;
   --home-border-soft: #e7e7e7;
-  --home-accent: #3579b0;
+  --home-accent: #2456a8;
   --home-accent-soft: #eeeeee;
   --home-card: #f7f7f7;
   --home-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
@@ -42,7 +42,7 @@ html[data-theme="dark"] body.home-template {
   --home-subtle: #62666d;
   --home-border: #34343a;
   --home-border-soft: rgba(255, 255, 255, 0.1);
-  --home-accent: #828fff;
+  --home-accent: #7aa8f0;
   --home-accent-soft: #232326;
   --home-card: #1c1c1f;
   --home-shadow: 0 7px 32px rgba(0, 0, 0, 0.35);
@@ -177,7 +177,8 @@ body.home-template a:focus-visible {
 
 .home-template .home-nav__brand {
   color: var(--home-text-strong);
-  font-weight: 700;
+  font-family: "Fraunces", "DM Serif Display", Georgia, "Times New Roman", serif;
+  font-weight: 600;
   flex: 0 0 auto;
   margin-right: 20px;
   white-space: nowrap;
@@ -348,9 +349,9 @@ html[data-theme="dark"] .home-template .theme-toggle [data-theme-icon="light"] {
 .home-template .bio-name {
   margin: 0 0 8px;
   color: var(--home-text-strong);
-  font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+  font-family: "Fraunces", "DM Serif Display", Georgia, "Times New Roman", serif;
   font-size: 32px;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.01em;
 }
@@ -501,6 +502,8 @@ html[data-theme="dark"] body.home-template .profile-img {
   --news-date-latest: #8c5325;
   --news-date-old: var(--home-subtle);
   --news-row-hover: rgba(184, 118, 62, 0.05);
+  --news-new-bg: var(--home-accent);
+  --news-new-fg: #ffffff;
   position: relative;
   margin: 14px 20px 6px;
   padding: 16px 18px 16px 38px;
@@ -528,6 +531,8 @@ html[data-theme="dark"] body.home-template .news-container.news-timeline {
   --news-date-latest: #e2b285;
   --news-date-old: var(--home-muted);
   --news-row-hover: rgba(217, 155, 102, 0.07);
+  --news-new-bg: var(--home-accent);
+  --news-new-fg: #08090a;
 }
 
 .home-template .news-container.news-timeline::before {
@@ -616,6 +621,21 @@ html[data-theme="dark"] body.home-template .news-container.news-timeline {
   color: var(--home-text);
   font-size: 15px;
   line-height: 1.55;
+}
+
+.home-template .news-new {
+  display: block;
+  width: fit-content;
+  margin-top: 4px;
+  padding: 4px 5px 3px;
+  border-radius: 4px;
+  background: var(--news-new-bg);
+  color: var(--news-new-fg);
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.08em;
 }
 
 /* Copy Email Toast */
